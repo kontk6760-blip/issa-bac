@@ -109,12 +109,22 @@
     .lesson-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; transition: border-color 0.2s;
     }
+    .lesson-card:hover { border-color: var(--neon); }
 
     .badge {
       background: rgba(0, 230, 118, 0.15); color: var(--neon);
       padding: 4px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+      white-space: nowrap;
     }
+
+    .lesson-viewer {
+      background: var(--surface); border: 1px solid var(--neon); border-radius: 18px;
+      padding: 18px; margin-top: 16px; line-height: 1.8;
+    }
+    .lesson-viewer h3 { color: var(--neon); margin-bottom: 10px; font-size: 1.2rem; }
+    .lesson-viewer p { color: var(--text); font-size: 0.98rem; white-space: pre-line; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
@@ -194,6 +204,10 @@
         <p id="subjectSubtitle"></p>
       </div>
       <div class="lesson-list" id="lessonsList"></div>
+      <div class="lesson-viewer hidden" id="lessonViewer">
+        <h3 id="viewerTitle"></h3>
+        <p id="viewerContent"></p>
+      </div>
     </section>
   </div>
 
@@ -219,6 +233,59 @@
   </div>
 
   <script>
+    const lessonsBank = {
+      'الرياضيات': [
+        { title: '1. الدوال العددية (النهايات والاستمرارية)', tag: 'درس', summary: 'تحديد مجموعات التعريف، حساب النهايات عند أطراف المجال، دراسة الاستمرارية والمبرهنة المتوسطة.' },
+        { title: '2. الاشتقاقية ودراسة تغيرات الدوال', tag: 'درس', summary: 'قواعد الاشتقاق، جدول الإشارة والتغيرات، معادلة المماس، والمناقشة البيانية.' },
+        { title: '3. الدوال الأسية واللوغاريتمية', tag: 'ملخص', summary: 'خواص الدالة exp و ln، النهايات الشهيرة، وحل المعادلات والمتراجحات.' },
+        { title: '4. المتتاليات العددية والحسابية والهندسية', tag: 'درس', summary: 'عبارة الحد العام، الوسط الحسابي/الهندسي، المجاميع، والبرهان بالتراجع.' },
+        { title: '5. الاحتمالات والتكامل والأعداد المركبة', tag: 'مراجعة', summary: 'قوانين الاحتمال الشرطي، الحساب التكاملي، والشكل المثلثي والأسي.' }
+      ],
+      'الفيزياء': [
+        { title: '1. المتابعة الزمنية لتحول كيميائي', tag: 'درس', summary: 'سرعة التفاعل، زمن نصف التفاعل t1/2، وجدول التقدم.' },
+        { title: '2. التحولات النووية', tag: 'درس', summary: 'التناقص الإشعاعي، قانون النشاط، الطاقة المحررة والربط.' },
+        { title: '3. الظواهر الكهربائية (RC و RL)', tag: 'ملخص', summary: 'ثابت الزمن، شحن وتفريغ المكثفة، والتوتر في الوشيعة.' },
+        { title: '4. تطور جملة ميكانيكية', tag: 'درس', summary: 'قوانين نيوتن، السقوط الشاقولي، حركة الكواكب والأقمار.' },
+        { title: '5. الاهتزازات والميكانيك الداخلية', tag: 'مراجعة', summary: 'النواس المرن، المظاهر الطاقوية، وميكانيك نيوتن.' }
+      ],
+      'العلوم الطبيعية': [
+        { title: '1. تركيب البروتين', tag: 'درس', summary: 'الاستنساخ في النواة والترجمة في الهيولى، ودور ARN.' },
+        { title: '2. العلاقة بين بنية ووظيفة البروتين', tag: 'ملخص', summary: 'المستويات الفراغية والأحماض الأمينية والروابط الكيميائية.' },
+        { title: '3. النشاط الإنزيمي للبروتينات', tag: 'درس', summary: 'التخصص الوظيفي، المعقد ES، وتأثير درجة الحرارة و pH.' },
+        { title: '4. المناعة (الذات واللاذات والاستجابة المناعية)', tag: 'درس', summary: 'مؤشرات الذات، الاستجابة الخلطية والخلوية، وفيروس VIH.' },
+        { title: '5. الاتصال العصبي', tag: 'مراجعة', summary: 'كمون العمل، النقل المشبكي، والإدماج العصبي.' }
+      ],
+      'اللغة العربية': [
+        { title: '1. الشعر التعليمي والاجتماعي والسياسي', tag: 'أدب', summary: 'الخصائص الفنية، النزعة الإصلاحية، والقضايا التحررية.' },
+        { title: '2. النثر العلمي المتأدب والمقال', tag: 'أدب', summary: 'أسلوب المقال، الحجاج، والوضوح والموضوعية.' },
+        { title: '3. البناء اللغوي (الإعراب، الصور البيانية، المحسنات)', tag: 'قواعد', summary: 'الجمل التي لها محل من الإعراب، الكناية، الاستعارة، والطباق.' }
+      ],
+      'العلوم الإسلامية': [
+        { title: '1. العقيدة الإسلامية وأثرها على الفرد والمجتمع', tag: 'درس', summary: 'مفهوم العقيدة، آثارها النفسية والاجتماعية، ووسائل تثبيتها.' },
+        { title: '2. القرآن الكريم والمصادر التشريعية', tag: 'ملخص', summary: 'الإجماع، القياس، والمصالح المرسلة، ومقاصد الشريعة.' },
+        { title: '3. الأحكام والمعاملات المالية المعاصرة', tag: 'درس', summary: 'الربا، الصرف، البيع بالتقسيط، والعملات الرقمية.' }
+      ],
+      'الاجتماعيات': [
+        { title: '1. الحرب العالمية الثانية وبروز الثنائية القطبية', tag: 'تاريخ', summary: 'معايير تشكل العالم، المشاريع الاقتصادية، وسياسة الأحلاف.' },
+        { title: '2. الثورة الجزائرية والعمل المسلح', tag: 'تاريخ', summary: 'الاستراتيجية الداخلية والخارجية، ومؤتمر الصومام.' },
+        { title: '3. المبادلات والتنقلات في العالم', tag: 'جغرافيا', summary: 'التجارة الدولية، الطاقة والمواد الأولية، والتكتلات الاقتصادية.' }
+      ],
+      'الفلسفة': [
+        { title: '1. المشكلة والإشكالية', tag: 'منهجية', summary: 'الفرق بين السؤال الإشكالي والإشكالية، وطرق معالجة المقال.' },
+        { title: '2. الإدراك والإحساس / اللغة والفكر', tag: 'مقالات', summary: 'المواقف الفلسفية، الحجج، والتركيب أو التغليب.' },
+        { title: '3. الشعور واللاشعور / الحرية والمسؤولية', tag: 'مراجعة', summary: 'أهم الفلاسفة والأقوال المفتاحية.' }
+      ],
+      'اللغة الإنجليزية': [
+        { title: '1. Ancient Civilizations', tag: 'Unit 1', summary: 'Key vocabulary, past tenses, and reading comprehension.' },
+        { title: '2. Ethics in Business', tag: 'Unit 2', summary: 'Conditional sentences, wish clauses, and paragraph writing.' },
+        { title: '3. Education in the World', tag: 'Unit 3', summary: 'Passive voice, prefixes/suffixes, and essays.' }
+      ],
+      'اللغة الفرنسية': [
+        { title: '1. Texte et discours historiques', tag: 'Projet 1', summary: 'Connecteurs chronologiques, lexique de la guerre et visée communicative.' },
+        { title: '2. Débat et argumentation', tag: 'Projet 2', summary: 'Thèse, antithèse, arguments et exemples.' }
+      ]
+    };
+
     const data = [
       { id: 'math', name: 'رياضيات', icon: '🧮', quote: 'لا تستسلم في منتصف الطريق الذي اخترته بنفسك.', subjects: ['الرياضيات', 'الفيزياء', 'العلوم الطبيعية', 'اللغة العربية', 'العلوم الإسلامية', 'اللغة الإنجليزية', 'اللغة الفرنسية', 'الاجتماعيات', 'الفلسفة'] },
       { id: 'sci', name: 'علوم تجريبية', icon: '🧪', quote: 'النجاح لا يحتاج إلى العبقرية بقدر ما يحتاج إلى الاستمرار.', subjects: ['العلوم الطبيعية', 'الرياضيات', 'الفيزياء', 'اللغة العربية', 'العلوم الإسلامية', 'اللغة الإنجليزية', 'اللغة الفرنسية', 'الاجتماعيات', 'الفلسفة'] },
@@ -236,6 +303,7 @@
     };
 
     let currentStream = null;
+    let currentLessons = [];
 
     function init() {
       document.getElementById('streamsGrid').innerHTML = data.map(s => `
@@ -271,19 +339,38 @@
       document.getElementById('streamView').classList.add('hidden');
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('subjectView').classList.remove('hidden');
+      document.getElementById('lessonViewer').classList.add('hidden');
+
       document.getElementById('subjectTitle').textContent = subjectName;
-      document.getElementById('subjectSubtitle').textContent = 'شعبة ' + currentStream.name + ' - دروس وملخصات';
+      document.getElementById('subjectSubtitle').textContent = 'شعبة ' + currentStream.name + ' - اضغط على الدرس لقراءة الملخص';
       document.getElementById('backToStreamBtn').onclick = () => openStream(currentStream.id);
 
       localStorage.setItem('issa_bac_last', JSON.stringify({ streamId: currentStream.id, streamName: currentStream.name, subjectName }));
       document.getElementById('lastStream').textContent = currentStream.name;
       document.getElementById('lastSubject').textContent = 'دروس ' + subjectName;
 
-      document.getElementById('lessonsList').innerHTML = `
-        <div class="lesson-card"><span>1. ملخصات الوحدات الأساسية</span><span class="badge">جاهز للإضافة</span></div>
-        <div class="lesson-card"><span>2. تمارين محلولة ومقترحات</span><span class="badge">قريباً</span></div>
-        <div class="lesson-card"><span>3. مواضيع بكالوريا سابقة</span><span class="badge">قريباً</span></div>
-      `;
+      currentLessons = lessonsBank[subjectName] || [
+        { title: '1. ملخصات الوحدات الأساسية', tag: 'قريباً', summary: 'سيتم إضافة ملخصات هذه المادة قريباً ضمن تحديثات issa BAC.' },
+        { title: '2. تمارين ومقترحات محلولة', tag: 'قريباً', summary: 'تمارين تطبيقية مع الحل النموذجي.' },
+        { title: '3. مواضيع بكالوريا سابقة', tag: 'قريباً', summary: 'مواضيع السنوات الماضية مع التصحيح.' }
+      ];
+
+      document.getElementById('lessonsList').innerHTML = currentLessons.map((lesson, idx) => `
+        <div class="lesson-card" onclick="showLesson(${idx})">
+          <span>${lesson.title}</span>
+          <span class="badge">${lesson.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    function showLesson(idx) {
+      const lesson = currentLessons[idx];
+      if (!lesson) return;
+      const viewer = document.getElementById('lessonViewer');
+      document.getElementById('viewerTitle').textContent = lesson.title;
+      document.getElementById('viewerContent').textContent = lesson.summary;
+      viewer.classList.remove('hidden');
+      viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function openLastActivity() {
@@ -294,41 +381,4 @@
 
     function goHome() {
       document.getElementById('homeView').classList.remove('hidden');
-      document.getElementById('streamView').classList.add('hidden');
-      document.getElementById('subjectView').classList.add('hidden');
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('light');
-      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '🌙' : '☀️';
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('active'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-    let timerSec = 25 * 60, timerInt = null;
-    function updateTimerUI() {
-      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
-      const s = String(timerSec % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    }
-    function startTimer() {
-      if (timerInt) return;
-      timerInt = setInterval(() => {
-        if (timerSec > 0) { timerSec--; updateTimerUI(); }
-        else { clearInterval(timerInt); timerInt = null; alert('انتهت جلسة الدراسة!'); }
-      }, 1000);
-    }
-    function resetTimer() { clearInterval(timerInt); timerInt = null; timerSec = 25 * 60; updateTimerUI(); }
-
-    function calculateAvg() {
-      const p = parseFloat(document.getElementById('totalPoints').value);
-      const c = parseFloat(document.getElementById('totalCoeff').value);
-      if (!p || !c || c <= 0) { document.getElementById('calcResult').textContent = 'أدخل أرقام صحيحة'; return; }
-      document.getElementById('calcResult').textContent = 'المعدل: ' + (p / c).toFixed(2) + ' / 20';
-    }
-
-    init();
-  </script>
-</body>
-</html>
+      document.getElementById('streamView').c
