@@ -109,7 +109,7 @@
     .lesson-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 14px; display: flex; justify-content: space-between; align-items: center;
-      cursor: pointer; transition: border-color 0.2s;
+      cursor: pointer; transition: border-color 0.2s; gap: 10px;
     }
     .lesson-card:hover { border-color: var(--neon); }
 
@@ -121,7 +121,7 @@
 
     .lesson-viewer {
       background: var(--surface); border: 1px solid var(--neon); border-radius: 18px;
-      padding: 18px; margin-top: 16px; line-height: 1.8;
+      padding: 18px; margin-top: 16px; line-height: 1.85;
     }
     .lesson-viewer h3 { color: var(--neon); margin-bottom: 10px; font-size: 1.2rem; }
     .lesson-viewer p { color: var(--text); font-size: 0.98rem; white-space: pre-line; }
@@ -235,43 +235,43 @@
   <script>
     const lessonsBank = {
       'الرياضيات': [
-        { title: '1. الدوال العددية (النهايات والاستمرارية)', tag: 'درس', summary: 'تحديد مجموعات التعريف، حساب النهايات عند أطراف المجال، دراسة الاستمرارية والمبرهنة المتوسطة.' },
-        { title: '2. الاشتقاقية ودراسة تغيرات الدوال', tag: 'درس', summary: 'قواعد الاشتقاق، جدول الإشارة والتغيرات، معادلة المماس، والمناقشة البيانية.' },
-        { title: '3. الدوال الأسية واللوغاريتمية', tag: 'ملخص', summary: 'خواص الدالة exp و ln، النهايات الشهيرة، وحل المعادلات والمتراجحات.' },
-        { title: '4. المتتاليات العددية والحسابية والهندسية', tag: 'درس', summary: 'عبارة الحد العام، الوسط الحسابي/الهندسي، المجاميع، والبرهان بالتراجع.' },
-        { title: '5. الاحتمالات والتكامل والأعداد المركبة', tag: 'مراجعة', summary: 'قوانين الاحتمال الشرطي، الحساب التكاملي، والشكل المثلثي والأسي.' }
+        { title: '1. الدوال العددية (النهايات والاستمرارية)', tag: 'درس', summary: 'تحديد مجموعات التعريف، حساب النهايات عند أطراف المجال، المستقيمات المقاربة، والاستمرارية ومبرهنة القيم المتوسطة.' },
+        { title: '2. الاشتقاقية ودراسة تغيرات الدوال', tag: 'درس', summary: 'قواعد الاشتقاق، جدول الإشارة والتغيرات، معادلة المماس، القيم الحدية، والمناقشة البيانية.' },
+        { title: '3. الدوال الأسية واللوغاريتمية', tag: 'ملخص', summary: 'خواص الدالة exp و ln، النهايات الشهيرة، حل المعادلات والمتراجحات، ودراسة الدوال المركبة.' },
+        { title: '4. المتتاليات العددية', tag: 'درس', summary: 'المتتاليات الحسابية والهندسية، عبارة الحد العام، المجاميع، تقارب متتالية، والبرهان بالتراجع.' },
+        { title: '5. الاحتمالات، التكامل، والأعداد المركبة', tag: 'مراجعة', summary: 'الاحتمالات الشرطية والمتغيرات العشوائية، الحساب التكاملي والمساحات، والشكل الجبري والمثلثي والأسي.' }
       ],
       'الفيزياء': [
-        { title: '1. المتابعة الزمنية لتحول كيميائي', tag: 'درس', summary: 'سرعة التفاعل، زمن نصف التفاعل t1/2، وجدول التقدم.' },
-        { title: '2. التحولات النووية', tag: 'درس', summary: 'التناقص الإشعاعي، قانون النشاط، الطاقة المحررة والربط.' },
-        { title: '3. الظواهر الكهربائية (RC و RL)', tag: 'ملخص', summary: 'ثابت الزمن، شحن وتفريغ المكثفة، والتوتر في الوشيعة.' },
-        { title: '4. تطور جملة ميكانيكية', tag: 'درس', summary: 'قوانين نيوتن، السقوط الشاقولي، حركة الكواكب والأقمار.' },
+        { title: '1. المتابعة الزمنية لتحول كيميائي', tag: 'درس', summary: 'جدول التقدم، المتفاعل المحد، سرعة التفاعل، وزمن نصف التفاعل t1/2.' },
+        { title: '2. التحولات النووية', tag: 'درس', summary: 'التناقص الإشعاعي، قانون النشاط، طاقة الربط، والتفاعلات النووية.' },
+        { title: '3. الظواهر الكهربائية (RC و RL)', tag: 'ملخص', summary: 'شحن وتفريغ المكثفة، ثابت الزمن، التوتر في الوشيعة، والطاقة المخزنة.' },
+        { title: '4. تطور جملة ميكانيكية', tag: 'درس', summary: 'قوانين نيوتن، السقوط الشاقولي والحر، حركة القذائف، وحركة الكواكب والأقمار.' },
         { title: '5. الاهتزازات والميكانيك الداخلية', tag: 'مراجعة', summary: 'النواس المرن، المظاهر الطاقوية، وميكانيك نيوتن.' }
       ],
       'العلوم الطبيعية': [
         { title: '1. تركيب البروتين', tag: 'درس', summary: 'الاستنساخ في النواة والترجمة في الهيولى، ودور ARN.' },
-        { title: '2. العلاقة بين بنية ووظيفة البروتين', tag: 'ملخص', summary: 'المستويات الفراغية والأحماض الأمينية والروابط الكيميائية.' },
+        { title: '2. العلاقة بين بنية ووظيفة البروتين', tag: 'ملخص', summary: 'المستويات الفراغية، الأحماض الأمينية، والروابط الكيميائية.' },
         { title: '3. النشاط الإنزيمي للبروتينات', tag: 'درس', summary: 'التخصص الوظيفي، المعقد ES، وتأثير درجة الحرارة و pH.' },
-        { title: '4. المناعة (الذات واللاذات والاستجابة المناعية)', tag: 'درس', summary: 'مؤشرات الذات، الاستجابة الخلطية والخلوية، وفيروس VIH.' },
+        { title: '4. المناعة', tag: 'درس', summary: 'مؤشرات الذات، الاستجابة الخلطية والخلوية، وفيروس VIH.' },
         { title: '5. الاتصال العصبي', tag: 'مراجعة', summary: 'كمون العمل، النقل المشبكي، والإدماج العصبي.' }
       ],
       'اللغة العربية': [
         { title: '1. الشعر التعليمي والاجتماعي والسياسي', tag: 'أدب', summary: 'الخصائص الفنية، النزعة الإصلاحية، والقضايا التحررية.' },
         { title: '2. النثر العلمي المتأدب والمقال', tag: 'أدب', summary: 'أسلوب المقال، الحجاج، والوضوح والموضوعية.' },
-        { title: '3. البناء اللغوي (الإعراب، الصور البيانية، المحسنات)', tag: 'قواعد', summary: 'الجمل التي لها محل من الإعراب، الكناية، الاستعارة، والطباق.' }
+        { title: '3. البناء اللغوي', tag: 'قواعد', summary: 'الإعراب، الجمل التي لها محل من الإعراب، الصور البيانية، والمحسنات البديعية.' }
       ],
       'العلوم الإسلامية': [
         { title: '1. العقيدة الإسلامية وأثرها على الفرد والمجتمع', tag: 'درس', summary: 'مفهوم العقيدة، آثارها النفسية والاجتماعية، ووسائل تثبيتها.' },
-        { title: '2. القرآن الكريم والمصادر التشريعية', tag: 'ملخص', summary: 'الإجماع، القياس، والمصالح المرسلة، ومقاصد الشريعة.' },
+        { title: '2. القرآن الكريم والمصادر التشريعية', tag: 'ملخص', summary: 'الإجماع، القياس، المصالح المرسلة، ومقاصد الشريعة.' },
         { title: '3. الأحكام والمعاملات المالية المعاصرة', tag: 'درس', summary: 'الربا، الصرف، البيع بالتقسيط، والعملات الرقمية.' }
       ],
       'الاجتماعيات': [
         { title: '1. الحرب العالمية الثانية وبروز الثنائية القطبية', tag: 'تاريخ', summary: 'معايير تشكل العالم، المشاريع الاقتصادية، وسياسة الأحلاف.' },
-        { title: '2. الثورة الجزائرية والعمل المسلح', tag: 'تاريخ', summary: 'الاستراتيجية الداخلية والخارجية، ومؤتمر الصومام.' },
+        { title: '2. الثورة الجزائرية والعمل المسلح', tag: 'تاريخ', summary: 'الاستراتيجية الداخلية والخارجية، ومؤتمر الصومام، والتفاوض.' },
         { title: '3. المبادلات والتنقلات في العالم', tag: 'جغرافيا', summary: 'التجارة الدولية، الطاقة والمواد الأولية، والتكتلات الاقتصادية.' }
       ],
       'الفلسفة': [
-        { title: '1. المشكلة والإشكالية', tag: 'منهجية', summary: 'الفرق بين السؤال الإشكالي والإشكالية، وطرق معالجة المقال.' },
+        { title: '1. المشكلة والإشكالية', tag: 'منهجية', summary: 'الفرق بين السؤال الإشكالي والإشكالية، وطرق معالجة المقال الفلسفي.' },
         { title: '2. الإدراك والإحساس / اللغة والفكر', tag: 'مقالات', summary: 'المواقف الفلسفية، الحجج، والتركيب أو التغليب.' },
         { title: '3. الشعور واللاشعور / الحرية والمسؤولية', tag: 'مراجعة', summary: 'أهم الفلاسفة والأقوال المفتاحية.' }
       ],
@@ -283,6 +283,38 @@
       'اللغة الفرنسية': [
         { title: '1. Texte et discours historiques', tag: 'Projet 1', summary: 'Connecteurs chronologiques, lexique de la guerre et visée communicative.' },
         { title: '2. Débat et argumentation', tag: 'Projet 2', summary: 'Thèse, antithèse, arguments et exemples.' }
+      ],
+      'اللغة الثالثة': [
+        { title: '1. مدخل إلى اللغة الثالثة (إسبانية / ألمانية)', tag: 'درس', summary: 'المفردات الأساسية، الأزمنة الشائعة، ومنهجية فهم النص.' },
+        { title: '2. التعبير الكتابي والشفهي', tag: 'مراجعة', summary: 'فقرات جاهزة حول الدراسة، السفر، والمجتمع.' }
+      ],
+      'الهندسة المدنية': [
+        { title: '1. المقاومة في المواد (RDM)', tag: 'درس', summary: 'الشد، الانضغاط، الانحناء البسيط، وحساب الإجهادات والتشوهات.' },
+        { title: '2. المنشآت والخرسانة المسلحة', tag: 'ملخص', summary: 'الأساسات، الأعمدة، الروافد، وقواعد التسليح.' }
+      ],
+      'الهندسة الميكانيكية': [
+        { title: '1. تحليل الأنظمة الميكانيكية', tag: 'درس', summary: 'الوظائف التقنية، الوصلات، ونقل الحركة.' },
+        { title: '2. التصنيع الميكانيكي والمراقبة', tag: 'ملخص', summary: 'التفاوتات، التوافقات، وعمليات التشغيل.' }
+      ],
+      'الهندسة الكهربائية': [
+        { title: '1. الوظيفة التغذية والاستطاعة', tag: 'درس', summary: 'المحولات، الشبكات ثلاثية الطور، وتحسين معامل الاستطاعة.' },
+        { title: '2. المنطق التوافقي والمتعاقب', tag: 'مراجعة', summary: 'الجبر المنطقي، القلابات، والعدادات.' }
+      ],
+      'هندسة الطرائق': [
+        { title: '1. الكيمياء العضوية والاصطناع', tag: 'درس', summary: 'الوظائف الكيميائية، التفاعلات، وآليات التحويل.' },
+        { title: '2. التحليل والعمليات الصناعية', tag: 'ملخص', summary: 'التقطير، الاستخلاص، ومراقبة الجودة.' }
+      ],
+      'التسيير المحاسبي والمالي': [
+        { title: '1. أعمال نهاية السنة (الاهتلاكات والمؤونات)', tag: 'درس', summary: 'الاهتلاك الخطي والمتناقص، خسائر القيمة، والتسويات.' },
+        { title: '2. الكشوف المالية والتحليل المالي', tag: 'مراجعة', summary: 'حساب النتائج، الميزانية الوظيفية، ومؤشرات التوازن.' }
+      ],
+      'الاقتصاد والمناجمنت': [
+        { title: '1. المفاهيم الاقتصادية والأسواق', tag: 'درس', summary: 'العرض والطلب، التضخم، البطالة، والسياسات الاقتصادية.' },
+        { title: '2. المناجمنت والقيادة', tag: 'ملخص', summary: 'التخطيط، التنظيم، التوجيه، والرقابة في المؤسسة.' }
+      ],
+      'القانون': [
+        { title: '1. مصادر القانون والعلاقات القانونية', tag: 'درس', summary: 'التشريع، العرف، الشريعة، وحقوق الأفراد وواجباتهم.' },
+        { title: '2. قانون العمل والعقود', tag: 'مراجعة', summary: 'عقد العمل، الضمان الاجتماعي، وتسوية المنازعات.' }
       ]
     };
 
@@ -305,23 +337,30 @@
     let currentStream = null;
     let currentLessons = [];
 
-    function init() {
-      document.getElementById('streamsGrid').innerHTML = data.map(s => `
+    function renderStreams() {
+      const grid = document.getElementById('streamsGrid');
+      if (!grid) return;
+      grid.innerHTML = data.map(s => `
         <div class="stream-card" onclick="openStream('${s.id}')">
           <div class="stream-icon">${s.icon}</div>
           <div class="card-footer"><span>${s.name}</span><span class="arrow">‹</span></div>
         </div>
       `).join('');
+    }
 
-      const saved = JSON.parse(localStorage.getItem('issa_bac_last') || 'null');
-      if (saved) {
-        document.getElementById('lastStream').textContent = saved.streamName;
-        document.getElementById('lastSubject').textContent = 'دروس ' + saved.subjectName;
-      }
+    function init() {
+      renderStreams();
+      try {
+        const saved = JSON.parse(localStorage.getItem('issa_bac_last') || 'null');
+        if (saved && saved.streamName && saved.subjectName) {
+          document.getElementById('lastStream').textContent = saved.streamName;
+          document.getElementById('lastSubject').textContent = 'دروس ' + saved.subjectName;
+        }
+      } catch (e) {}
     }
 
     function openStream(id) {
-      currentStream = data.find(s => s.id === id);
+      currentStream = data.find(s => s.id === id) || data[0];
       document.getElementById('homeView').classList.add('hidden');
       document.getElementById('subjectView').classList.add('hidden');
       document.getElementById('streamView').classList.remove('hidden');
@@ -329,56 +368,4 @@
       document.getElementById('streamQuote').textContent = currentStream.quote;
       document.getElementById('subjectsGrid').innerHTML = currentStream.subjects.map(sub => `
         <div class="subject-card" onclick="openSubject('${sub}')">
-          <div class="subject-icon">${subjectIcons[sub] || '📘'}</div>
-          <div class="card-footer"><span>${sub}</span><span class="arrow">‹</span></div>
-        </div>
-      `).join('');
-    }
-
-    function openSubject(subjectName) {
-      document.getElementById('streamView').classList.add('hidden');
-      document.getElementById('homeView').classList.add('hidden');
-      document.getElementById('subjectView').classList.remove('hidden');
-      document.getElementById('lessonViewer').classList.add('hidden');
-
-      document.getElementById('subjectTitle').textContent = subjectName;
-      document.getElementById('subjectSubtitle').textContent = 'شعبة ' + currentStream.name + ' - اضغط على الدرس لقراءة الملخص';
-      document.getElementById('backToStreamBtn').onclick = () => openStream(currentStream.id);
-
-      localStorage.setItem('issa_bac_last', JSON.stringify({ streamId: currentStream.id, streamName: currentStream.name, subjectName }));
-      document.getElementById('lastStream').textContent = currentStream.name;
-      document.getElementById('lastSubject').textContent = 'دروس ' + subjectName;
-
-      currentLessons = lessonsBank[subjectName] || [
-        { title: '1. ملخصات الوحدات الأساسية', tag: 'قريباً', summary: 'سيتم إضافة ملخصات هذه المادة قريباً ضمن تحديثات issa BAC.' },
-        { title: '2. تمارين ومقترحات محلولة', tag: 'قريباً', summary: 'تمارين تطبيقية مع الحل النموذجي.' },
-        { title: '3. مواضيع بكالوريا سابقة', tag: 'قريباً', summary: 'مواضيع السنوات الماضية مع التصحيح.' }
-      ];
-
-      document.getElementById('lessonsList').innerHTML = currentLessons.map((lesson, idx) => `
-        <div class="lesson-card" onclick="showLesson(${idx})">
-          <span>${lesson.title}</span>
-          <span class="badge">${lesson.tag}</span>
-        </div>
-      `).join('');
-    }
-
-    function showLesson(idx) {
-      const lesson = currentLessons[idx];
-      if (!lesson) return;
-      const viewer = document.getElementById('lessonViewer');
-      document.getElementById('viewerTitle').textContent = lesson.title;
-      document.getElementById('viewerContent').textContent = lesson.summary;
-      viewer.classList.remove('hidden');
-      viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function openLastActivity() {
-      const saved = JSON.parse(localStorage.getItem('issa_bac_last') || 'null');
-      if (saved) { currentStream = data.find(s => s.id === saved.streamId); openSubject(saved.subjectName); }
-      else { openStream('sci'); }
-    }
-
-    function goHome() {
-      document.getElementById('homeView').classList.remove('hidden');
-      document.getElementById('streamView').c
+          <div class="subje
